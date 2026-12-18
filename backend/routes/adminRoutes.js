@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const controller = require('../controllers/adminController');
+router.get('/profile', controller.getProfile);
+router.put('/profile', controller.updateProfile);
+router.put('/password', controller.changePassword);
+router.get('/activity', controller.getActivity);
+router.get('/export/students', controller.exportStudents);
+router.get('/export/courses', controller.exportCourses);
+module.exports = router;

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="sidebar" id="sidebar">
+        <h2>EduManage</h2>
+        <nav>
+            <a href="#analytics" class="active">Dashboard</a>
+            <a href="#students">Students</a>
+            <a href="#courses">Courses</a>
+            <a href="#recentRegistrations">Registrations</a>
+            <a href="#activitySection">Activity</a>
+        </nav>
+        <button id="logoutBtn" class="sidebar-logout">Logout</button>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Student Management System</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="adminProfileBtn" class="secondary-btn">Admin Profile</button>
+                <span id="adminUsername" class="admin-label">Admin</span>
+            </div>
+        </header>
+
+        
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Courses</h3>
+                <p id="totalCourses">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Students</h3>
+                <p id="activeStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inactive Students</h3>
+                <p id="inactiveStudents">0</p>
+            </div>
+
+        </section>
+
+
+        <section class="panel" id="analytics">
+            <div class="section-heading">
+                <h2>Course-wise Enrollment Analytics</h2>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="enrollmentChart"></canvas>
+            </div>
+        </section>
+
+
+
+        <section class="panel" id="students">
+            <div class="section-heading">
+                <h2>Student Management</h2>
+                <div class="section-actions">
+                    <button type="button" id="exportStudentsBtn" class="secondary-btn">Export CSV</button>
+                    <button id="showFormBtn">+ Add Student</button>
+                </div>
+            </div>
+
+            <form id="studentForm" class="student-form hidden">
+                <input type="text" id="name" placeholder="Student Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="text" id="phone" placeholder="Phone Number">
+                <input type="date" id="dateOfBirth" aria-label="Date of birth">
+
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="course">
+                    <option value="">Select Course</option>
+                </select>
+
+                <select id="status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit">Save Student</button>
+                    <button type="button" id="cancelBtn" class="cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="7">Loading students...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="pagination" class="pagination"></div>
+
+            <!-- STUDENT SEARCH AND FILTERS -->
+            <div class="student-controls">
+
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search by name, email or phone..."
+                >
+
+                <select id="filterCourse">
+                    <option value="">All Courses</option>
+                </select>
+
+                <select id="filterStatus">
+                    <option value="">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <button type="button" id="resetFiltersBtn">
+                    Reset Filters
+                </button>
+
+            </div>
+        </section>
+
+        
+        <section class="panel" id="courses">
+
+            <div class="section-heading">
+                <h2>Course Management</h2>
+                <div class="section-actions">
+                    <button type="button" id="exportCoursesBtn" class="secondary-btn">Export CSV</button>
+                    <button id="showCourseFormBtn">+ Add Course</button>
+                </div>
+            </div>
+
+            <!-- ADD / EDIT COURSE FORM -->
+            <form id="courseForm" class="student-form hidden">
+
+                <input
+                    type="text"
+                    id="courseName"
+                    placeholder="Course Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="courseCode"
+                    placeholder="Course Code"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="courseDuration"
+                    placeholder="Duration (e.g. 4 Years)"
+                >
+
+                <input
+                    type="text"
+                    id="courseDescription"
+                    placeholder="Course Description"
+                >
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Save Course
+                    </button>
+
+                    <button type="button" id="cancelCourseBtn"
+                        class="cancel-btn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- COURSE TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Course Name</th>
+                            <th>Course Code</th>
+                            <th>Duration</th>
+                            <th>Students Enrolled</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="courseTable">
+                        <tr>
+                            <td colspan="6">Loading courses...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+                <!-- COURSE CARDS -->
+                <div id="courseList" class="course-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT STUDENT REGISTRATIONS -->
+        <section class="panel" id="recentRegistrations">
+
+            <div class="section-heading">
+                <h2>Recent Student Registrations</h2>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Enrollment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentStudentsTable">
+                        <tr>
+                            <td colspan="5">Loading recent registrations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="panel" id="activitySection">
+            <div class="section-heading">
+                <h2>Recent Activity</h2>
+                <button type="button" id="refreshActivityBtn" class="secondary-btn">Refresh</button>
+            </div>
+            <div id="activityList" class="activity-list">
+                <p class="empty-state">Loading activity...</p>
+            </div>
+        </section>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <!-- Student details modal -->
+        <div class="modal hidden" id="studentDetailsModal" role="dialog" aria-modal="true" aria-labelledby="studentDetailsTitle">
+            <div class="modal-card">
+                <button type="button" class="modal-close" data-close="studentDetailsModal" aria-label="Close">×</button>
+                <h2 id="studentDetailsTitle">Student Profile</h2>
+                <div id="studentDetailsContent"></div>
+            </div>
+        </div>
+
+        <!-- Admin profile modal -->
+        <div class="modal hidden" id="adminProfileModal" role="dialog" aria-modal="true" aria-labelledby="adminProfileTitle">
+            <div class="modal-card">
+                <button type="button" class="modal-close" data-close="adminProfileModal" aria-label="Close">×</button>
+                <h2 id="adminProfileTitle">Admin Profile</h2>
+                <form id="adminProfileForm" class="modal-form">
+                    <label>Username<input id="profileUsername" required maxlength="50"></label>
+                    <label>Email<input id="profileEmail" type="email" required maxlength="100"></label>
+                    <button type="submit">Save Profile</button>
+                </form>
+                <hr>
+                <h3>Change Password</h3>
+                <form id="changePasswordForm" class="modal-form">
+                    <label>Current Password<input id="currentPassword" type="password" required autocomplete="current-password"></label>
+                    <label>New Password<input id="newPassword" type="password" minlength="10" maxlength="128" required autocomplete="new-password"></label>
+                    <button type="submit">Change Password</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
